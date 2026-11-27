@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="i-marks" viewBox="0 0 16 16"><circle cx="3.5" cy="3.5" r="2"/><circle cx="12.5" cy="3.5" r="2"/><circle cx="3.5" cy="12.5" r="2"/><circle cx="12.5" cy="12.5" r="2"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 16 16"><path d="M1 1h6v6H1zM2.5 2.5v3h3v-3zM9 1h6v6H9zm1.5 1.5v3h3v-3zM1 9h6v6H1zm1.5 1.5v3h3v-3z" fill-rule="evenodd"/><rect x="9" y="9" width="2.5" height="2.5"/><rect x="12.5" y="12.5" width="2.5" height="2.5"/><rect x="12.5" y="9" width="2.5" height="2.5"/></symbol>
+      <symbol id="i-cut" viewBox="0 0 16 16"><path d="M2 2h12v12H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="0"/><path d="M5 8h6M8 5v6" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-crease" viewBox="0 0 16 16"><path d="M2 2h12v12H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 1.5"/><path d="M5 8h6" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-frame" viewBox="0 0 16 16"><path d="M1 1h14v14H1z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 4.5h7v7h-7z"/></symbol>
+      <symbol id="i-plt" viewBox="0 0 16 16"><path d="M2 1h9l3 3v11H2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 1h5v4H5zM5 9h6v4H5z"/></symbol>
+      <symbol id="i-pdf" viewBox="0 0 16 16"><path d="M4 1h8v4H4z"/><path d="M1 6h14v6h-3v3H4v-3H1z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-help" viewBox="0 0 16 16"><path d="M5 5.5a3 3 0 1 1 4.2 2.7C8.4 8.6 8 9.2 8 10v.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="13.6" r="1.3"/></symbol>
+      <symbol id="i-cfg" viewBox="0 0 16 16"><path d="M10.5 1a4 4 0 0 0-3.8 5.2L1.3 11.6a1.5 1.5 0 0 0 2.1 2.1l5.4-5.4A4 4 0 0 0 14.6 5l-2.3 2.3-2.1-.5-.5-2.1L12 2.4A4 4 0 0 0 10.5 1z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="bar">
+    <button class="ib" id="b1" title="Añadir marcas de registro"><svg><use href="#i-marks"/></svg></button>
+    <button class="ib" id="b2" title="Generar QR con ID de trabajo"><svg><use href="#i-qr"/></svg></button>
+    <button class="ib" id="b3" title="Mover selección a capa Cut (corte)"><svg><use href="#i-cut"/></svg></button>
+    <button class="ib" id="b4" title="Mover selección a capa Crease (doblez)"><svg><use href="#i-crease"/></svg></button>
+    <button class="ib" id="b5" title="Marco de corte: sigue la silueta si es una imagen PNG, si no hace un rectángulo (distancia y grosor en Configuración)"><svg><use href="#i-frame"/></svg></button>
+    <span class="sep"></span>
+    <button class="ib blue" id="b6" title="Exportar PLT (corte)"><svg><use href="#i-plt"/></svg></button>
+    <button class="ib blue" id="b7" title="Exportar PDF (imprenta)"><svg><use href="#i-pdf"/></svg></button>
+    <span class="sep"></span>
+    <button class="ib" id="b8" title="Ayuda"><svg><use href="#i-help"/></svg></button>
+    <button class="ib blue" id="b9" title="Configuración"><svg><use href="#i-cfg"/></svg></button>
+  </div>
+
+  <div id="status" class="status">Listo.</div>
+
+  <div id="cfg" class="cfg hidden">
+    <h3>Marcas (mm)</h3>
+    <label>Margen X/Y <input id="c_margin" type="number" step="0.1"/></label>
+    <label>Tamaño marca <input id="c_mark" type="number" step="0.1"/></label>
+    <label>Módulo QR <input id="c_qr" type="number" step="0.05"/></label>
+    <h3>Marco de corte</h3>
+    <label>Distancia a la imagen (mm) <input id="c_frame" type="number" step="0.1"/></label>
+    <label>Grosor de línea (pt) <input id="c_stroke" type="number" step="0.05"/></label>
+    <h3>Cuchilla (mm)</h3>
+    <label>Blade offset <input id="c_blade" type="number" step="0.05"/></label>
+    <label>Close offset <input id="c_close" type="number" step="0.05"/></label>
+    <h3>Corte (pluma <span id="c_cutpen"></span>)</h3>
+    <label>Fuerza <input id="c_cutforce" type="number"/></label>
+    <label>Velocidad <input id="c_cutspeed" type="number"/></label>
+    <h3>Doblez (pluma <span id="c_crepen"></span>)</h3>
+    <label>Fuerza <input id="c_creaseforce" type="number"/></label>
+    <label>Velocidad <input id="c_creasespeed" type="number"/></label>
+    <label class="chk"><input id="c_autosort" type="checkbox"/> Ordenar trazos de corte</label>
+    <div class="row">
+      <button id="cfgSave" class="tb primary">Guardar</button>
+      <button id="cfgCancel" class="tb">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <div class="tabs">
+    <button class="tab on" data-p="p1">Marcas</button>
+    <button class="tab" data-p="p2">Contorno</button>
+    <button class="tab" data-p="p3">Exportar</button>
+  </div>
+
+  <!-- MARCAS -->
+  <div class="pane" id="p1">
+    <div class="row"><span>Tipo:</span>
+      <select id="m_type">
+        <option value="vulcan500">Vulcan FC-500VC</option>
+        <option value="custom">Personalizado</option>
+      </select></div>
+    <div class="row"><span>Tamaño marca (mm):</span><input id="m_size" type="number" step="0.1"/></div>
+    <div class="row"><span>Segmentos:</span><input id="m_seg" type="number" min="1" step="1"/></div>
+    <div class="grid">
+      <label>Izquierdo <input id="m_l" type="number" step="0.5"/></label>
+      <label>Superior <input id="m_t" type="number" step="0.5"/></label>
+      <label>Derecho <input id="m_r" type="number" step="0.5"/></label>
+      <label>Inferior <input id="m_b" type="number" step="0.5"/></label>
+    </div>
+    <label class="chk"><input id="m_mask" type="checkbox"/> Máscara blanca alrededor de las marcas</label>
+    <label class="chk"><input id="m_qr" type="checkbox"/> Usar código QR</label>
+    <div class="sub" id="qrOpts">
+      <label class="chk"><input id="m_qrname" type="checkbox"/> Imprimir el número del QR</label>
+      <label class="chk"><input id="m_qr2" type="checkbox"/> Segundo QR (arriba a la izquierda)</label>
+      <div class="row"><span>Tamaño QR (mm):</span><input id="m_qrsize" type="number" step="0.5"/></div>
+      <label class="chk"><input id="m_auto" type="checkbox"/> Número automático único</label>
+      <div class="row"><span>QR 1:</span><input id="m_q1" type="text"/></div>
+      <div class="row"><span>QR 2:</span><input id="m_q2" type="text"/></div>
+    </div>
+    <div class="btns"><button id="m_create" class="b primary">Crear</button><button id="m_clear" class="b">Borrar</button></div>
+  </div>
+
+  <!-- CONTORNO -->
+  <div class="pane hidden" id="p2">
+    <div class="row"><span>Distancia (mm):</span><input id="c_dist" type="number" step="0.5"/></div>
+    <div class="row"><span>Grosor de línea (pt):</span><input id="c_stroke" type="number" step="0.05"/></div>
+    <label class="chk"><input id="c_sharp" type="checkbox"/> Esquinas vivas</label>
+    <label class="chk"><input id="c_raster" type="checkbox"/> Rasterizar vectores (tratarlos como imagen)</label>
+    <label class="chk"><input id="c_inner" type="checkbox"/> Mantener objetos internos (cortar también los huecos)</label>
+    <div class="btns"><button id="c_create" class="b primary">Crear</button><button id="c_clear" class="b">Borrar</button></div>
+  </div>
+
+  <!-- EXPORTAR -->
+  <div class="pane hidden" id="p3">
+    <p class="hint">Exporta el corte (capas Cut y Crease) o la hoja para imprimir.</p>
+    <div class="btns col">
+      <button id="e_plt" class="b primary">Exportar PLT (corte)</button>
+      <button id="e_pdf" class="b">Exportar PDF (imprenta, con marcas y QR)</button>
+      <button id="e_sc" class="b">Enviar a SignCut Pro 2 (experimental)</button>
+    </div>
+    <label class="chk"><input id="e_only" type="checkbox"/> A SignCut solo contornos y marcas</label>
+  </div>
+
+  <div id="status" class="status">Listo.</div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
