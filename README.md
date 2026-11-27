@@ -1,4 +1,4 @@
-# Paneles Pepperina para Adobe Illustrator
+# Cortadoras Saga y Signcut — Illustrator panels
 
 Dos paneles gratuitos y de código abierto para **imprimir y cortar con plotter** desde Illustrator: marcas de registro, códigos QR, contornos de corte y exportación a PLT/PDF.
 
@@ -8,6 +8,10 @@ Dos paneles gratuitos y de código abierto para **imprimir y cortar con plotter*
 | `com.pepperina.signcut` | **Signcut Pepperina** | 3 pestañas: Marcas, Contorno, Exportar |
 
 Podés instalar uno o los dos. Funcionan en Illustrator 2020 (v24) o más nuevo. Son paneles CEP (HTML + ExtendScript), sin compilar.
+
+![Resultado: marcas de registro, flecha, marco guía y contornos de corte](docs/img/resultado.jpg)
+
+*Contornos de corte que siguen la forma de vectores (estrella, sticker con texto) y de una imagen con fondo de color (el fondo queda afuera). Marcas de registro en las 4 esquinas, flecha de entrada y marco guía.*
 
 ## Instalación
 
@@ -43,6 +47,8 @@ Podés instalar uno o los dos. Funcionan en Illustrator 2020 (v24) o más nuevo.
 
 ## Saga Pepperina
 
+<img src="docs/img/saga-pepperina.jpg" alt="Panel Saga Pepperina con la configuración abierta" width="290">
+
 Barra de íconos:
 
 1. Marcas de registro (4 puntos en las esquinas).
@@ -59,6 +65,14 @@ Barra de íconos:
 La configuración (llave) se guarda entre sesiones. Capas: `Cut`, `Crease`, `_Reg_Marks`, `Print Data`.
 
 ## Signcut Pepperina
+
+| Marcas | Contorno | Exportar |
+|---|---|---|
+| <img src="docs/img/signcut-marcas.jpg" alt="Pestaña Marcas" width="300"> | <img src="docs/img/signcut-contorno.jpg" alt="Pestaña Contorno" width="300"> | <img src="docs/img/signcut-exportar.jpg" alt="Pestaña Exportar" width="300"> |
+
+| Sin QR: flecha de entrada | Con QR: abajo a la derecha |
+|---|---|
+| <img src="docs/img/detalle-flecha.jpg" alt="Flecha junto a la marca de abajo a la derecha y marco guía" width="330"> | <img src="docs/img/detalle-qr.jpg" alt="QR con su número junto a la marca de abajo a la derecha" width="330"> |
 
 **Marcas**
 - Tipo de máquina (Vulcan FC-500VC o personalizado), tamaño de marca, segmentos y márgenes.
